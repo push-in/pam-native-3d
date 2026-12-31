@@ -55,7 +55,7 @@ Assets are application-sandbox relative: GLB on Android and USDZ on iOS. Use an 
 
 | Platform | Support | Notes |
 | --- | --- | --- |
-| Android | API 26+ | Google Filament 1.75.0 (filament, filament-utils, gltfio) |
+| Android | API 26+ | Google Filament 1.82.0 (filament, filament-utils, gltfio) |
 | iOS | 15.0+ | RealityKit, Metal, QuartzCore |
 | PAM Native | 0.8.0 to < 2.0.0 | From `pam-native.plugin.json`; PHP 8.5+ |
 
@@ -63,6 +63,8 @@ Assets are application-sandbox relative: GLB on Android and USDZ on iOS. Use an 
 ## <picture><img src=".github/assets/icons/shield.svg" width="22" height="22" alt=""></picture> Requirements
 
 The plugin declares no Android permissions and no iOS usage descriptions. Asset paths must be relative to the application sandbox: absolute paths, URLs and `..` segments are rejected with an `InvalidArgumentException`.
+
+Load models you ship or trust. On Android the GLB is parsed by Filament's gltfio inside your app's process, so a malformed file from a user or a third-party catalog reaches native code: validate or re-encode user-supplied models on your server first. Filament 1.82.0, the version this plugin uses, includes the upstream fixes for out-of-bounds reads and writes in glTF, Draco and sparse accessor decoding. One issue is still open upstream ([google/filament#10523](https://github.com/google/filament/issues/10523), a heap overflow in the Basis Universal transcoder for `KHR_texture_basisu` KTX2 textures): until it is fixed, do not load models with KTX2 textures from untrusted sources.
 
 <a id="what-you-can-build"></a>
 ## <picture><img src=".github/assets/icons/sparkle.svg" width="22" height="22" alt=""></picture> What you can build
