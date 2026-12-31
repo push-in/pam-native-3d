@@ -64,6 +64,8 @@ Assets are application-sandbox relative: GLB on Android and USDZ on iOS. Use an 
 
 The plugin declares no Android permissions and no iOS usage descriptions. Asset paths must be relative to the application sandbox: absolute paths, URLs and `..` segments are rejected with an `InvalidArgumentException`.
 
+Load models you ship or trust. On Android the GLB is parsed by Filament's gltfio inside your app's process, so a malformed file from a user or a third-party catalog reaches native code: validate or re-encode user-supplied models on your server first. This release uses Filament 1.75.0, which predates the upstream fixes for out-of-bounds reads and writes in glTF, Draco and sparse accessor decoding (Filament 1.81.0 and 1.81.1, including [google/filament#10841](https://github.com/google/filament/issues/10841)). Those Filament versions need a newer PAM Native Android toolchain (compileSdk 37 and Kotlin 2.3), so the update will ship in a later release of this plugin. Separately, [google/filament#10523](https://github.com/google/filament/issues/10523), a heap overflow in the Basis Universal transcoder for `KHR_texture_basisu` KTX2 textures, is still open upstream: do not load models with KTX2 textures from untrusted sources.
+
 <a id="what-you-can-build"></a>
 ## <picture><img src=".github/assets/icons/sparkle.svg" width="22" height="22" alt=""></picture> What you can build
 
